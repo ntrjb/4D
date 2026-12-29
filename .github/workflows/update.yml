@@ -7,9 +7,9 @@ on:
     - cron: '*/5 11 * * *'
     - cron: '0-30/5 12 * * *'
     - cron: '7 */3 * * *'
-    # UTC 时间：马来西亚晚上 7 点到 10 点每 15 分钟，另外早上 9 点一次
 permissions:
   contents: read
+  actions: write
   pages: write
   id-token: write
 concurrency:
@@ -30,3 +30,6 @@ jobs:
           path: site
       - id: pages
         uses: actions/deploy-pages@v4
+      - run: gh workflow enable update.yml -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
