@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scrape.py
-      - run: mkdir site && cp index.html data.json site/
+      - run: mkdir site && cp index.html data.json site/ && if [ -d img ]; then cp -r img site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23080b12'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%2300f0ff'>4D</text></svg>">
+<link rel="icon" type="image/png" href="img/fav.png">
+<link rel="apple-touch-icon" href="img/fav.png">
 <title>4D 成绩</title>
 <style>
 :root{--bg:#080b12;--panel:#0e141f;--line:#1d3a48;--cyan:#00f0ff;--pink:#ff2a6d;--yellow:#f5e642;--ink:#d8e6ee;--mute:#7d93a3;
@@ -52,6 +53,7 @@ small{display:block;margin-top:18px;color:var(--mute)}
 .win small{margin:0;color:var(--bg)}
 .badge{display:inline-block;width:30px;height:30px;margin-right:10px;vertical-align:middle;text-align:center;line-height:28px;letter-spacing:0;color:var(--cyan);background:var(--bg);border:1px solid var(--pink)}
 .badge{position:relative;width:36px;height:36px;line-height:34px;flex:none}
+.badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 </style>
 </head>
 <body>
@@ -124,7 +126,7 @@ async function load() {
     games = d.games;
     picks();
     $('hits').textContent = '';
-        $('result').innerHTML = d.games.map((g, i) => `<details${i ? '' : ' open'}><summary><span class="badge" aria-hidden="true">${g.name[0]}</span>${g.name}</summary>` + (!g.top ? '<p>暂时读不到</p>' :
+        $('result').innerHTML = d.games.map((g, i) => `<details${i ? '' : ' open'}><summary><span class="badge" aria-hidden="true">${g.name[0]}<img src="img/${['magnum.jpg', 'damacai.jpeg', 'toto.png', 'sg%20toto.png', 'sabah.png', 'cash%20sweep.png', 'sandakan.jpeg', 'grand%20lotto.png', '9%20lotto.jpg'][i]}" alt="" onerror="this.remove()"></span>${g.name}</summary>` + (!g.top ? '<p>暂时读不到</p>' :
       `<p>${g.date}${g.draw ? `　第 ${g.draw} 期` : ''}</p><div class="top">` +
       ['头奖', '二奖', '三奖'].map((n, k) => `<div>${n}<b>${g.top[k]}</b>${g.three ? `<i>(${g.three[k]})</i>` : ''}</div>`).join('') + '</div>' +
       grid('特别奖', g.special) + grid('安慰奖', g.consolation)) + '</details>').join('');
